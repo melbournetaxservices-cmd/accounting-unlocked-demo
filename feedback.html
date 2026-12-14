@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accounting Unlocked: tester feedback</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d2421;--mute:#5c6661;--line:#dcdcd4;--acc:#1f6b5c;--acc2:#e8f2ef}
+@media (prefers-color-scheme:dark){:root{--bg:#141816;--card:#1d2320;--ink:#e9ece9;--mute:#a3ada8;--line:#333b37;--acc:#5cc2a8;--acc2:#1f2e2a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:32px 0 8px;color:var(--acc)}
+.lead{color:var(--mute);margin:0 0 16px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.q>b{display:block;margin-bottom:8px}.q small{color:var(--mute);display:block;margin:-4px 0 8px}
+label.o{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+input[type=text],input[type=number],textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:90px;resize:vertical}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}th{color:var(--mute);font-weight:600}
+td input,td select{padding:6px}
+.scale{display:flex;flex-wrap:wrap;gap:6px}.scale label{display:flex;flex-direction:column;align-items:center;font-size:.85rem;min-width:36px}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;background:var(--acc);color:#fff}
+button.sec{background:var(--acc2);color:var(--acc)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#done{display:none;background:var(--acc2);border-radius:12px;padding:16px;margin-top:16px}
+#out{white-space:pre-wrap;font-size:.85rem;max-height:240px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px}
+a{color:var(--acc)}
+</style></head><body><main>
+<h1>Accounting Unlocked: tester feedback</h1>
+<p class="lead">Thank you for testing Accounting Unlocked, a new practice app for introductory accounting. Your answers decide what gets built next. It takes about 5 minutes.</p>
+<div class="q"><b>Before you start</b>
+<ol style="margin:0;padding-left:20px">
+<li>Open the app: <a href="./" target="_blank">melbournetaxservices-cmd.github.io/accounting-unlocked-demo</a></li>
+<li>Try all five skills: answer at least 5 questions in each, about 20 minutes in total.</li>
+<li>Use the hint button whenever you would in real study.</li>
+<li>Come back to this page and fill it in.</li></ol>
+<small style="margin-top:8px">This is an early prototype: rough spots are exactly what we want to hear about. Please don't enter personal information in the app. Testers must be 18 or older.</small></div>
+
+<form id="f">
+<h2>About you</h2>
+<div class="q"><b>1. Your first name or initials</b><small>So we can follow up on what you report. Optional.</small><input type="text" name="Name"></div>
+<div class="q" data-radio="Which best describes you?"><b>2. Which best describes you?</b></div>
+<div class="q" data-radio="Accounting studied"><b>3. How much accounting have you studied?</b></div>
+<div class="q" data-radio="Device"><b>4. Which device did you use?</b></div>
+
+<h2>Your session</h2>
+<div class="q"><b>5. Which skills did you try, and how far did you get?</b>
+<table><thead><tr><th>Skill</th><th>Questions answered</th><th>Level reached</th></tr></thead><tbody id="skills"></tbody></table></div>
+<div class="q"><b>6. Where did you get stuck or confused?</b><small>A screen, a button, a question, the journal-entry table</small><textarea name="Stuck or confused"></textarea></div>
+<div class="q"><b>7. Did any question or answer seem wrong?</b><small>Copy the small code at the top right of the question (it looks like JE-SIMPLE@v2#12345/L2) and say what seemed wrong.</small><textarea name="Questions that seemed wrong"></textarea></div>
+<div class="q" data-check="Helped most"><b>8. Which parts helped you learn the most?</b><small>Tick all that apply</small></div>
+
+<h2>Ratings</h2>
+<div class="q"><b>9. Rate each part from 1 (poor) to 5 (excellent)</b><table><tbody id="ratings"></tbody></table></div>
+<div class="q" data-radio="Difficulty"><b>10. The questions were:</b></div>
+
+<h2>Value to you</h2>
+<div class="q" data-radio="Use again"><b>11. Would you use Accounting Unlocked again for your studies?</b></div>
+<div class="q"><b>12. How likely are you to recommend it to a classmate or colleague?</b><small>0 = not at all, 10 = extremely likely</small><div class="scale" id="nps"></div></div>
+<div class="q" data-radio="Pay $14.99/month"><b>13. If the full version had all the skills for your course, would you pay $14.99 a month for it?</b><input type="text" name="Lower price they would pay" placeholder="If a lower price, what price?" style="margin-top:6px"></div>
+<div class="q"><b>14. What would make it worth paying for?</b><small>For example: more skills, practice exams, video explanations, a study plan</small><textarea name="Worth paying for"></textarea></div>
+
+<h2>Anything else</h2>
+<div class="q"><b>15. Any other comments, ideas or frustrations?</b><textarea name="Other comments"></textarea></div>
+
+<div class="actions"><button type="submit">Send my feedback</button></div>
+<div id="done"><b>Almost done: your email app should open with your answers filled in. Just press Send.</b>
+<p style="margin:8px 0 0">If no email opened, tap <b>Copy my answers</b> and paste them into an email to <a href="mailto:mlbrnccntngsolutions@gmail.com">mlbrnccntngsolutions@gmail.com</a>, or into a text message to Everald.</p>
+<div class="actions"><button type="button" class="sec" id="copy">Copy my answers</button><button type="button" class="sec" id="again">Open email again</button></div>
+<div id="out"></div></div>
+</form>
+</main>
+<script>
+const TO='mlbrnccntngsolutions@gmail.com';
+const OPTS={
+'Which best describes you?':['College or university student taking an accounting course','Preparing for a professional accounting program','Small business owner or bookkeeper','Other'],
+'Accounting studied':['None yet','Currently in my first accounting course','Finished one course','Two or more courses'],
+'Device':['Phone','Tablet','Laptop or desktop'],
+'Helped most':['The worked solutions','The hints','Questions getting harder as I improved','The mastery score'],
+'Difficulty':['Too easy','About right','Too hard'],
+'Use again':['Yes, regularly','Maybe, before tests or exams','Probably not'],
+'Pay $14.99/month':['Yes','Yes, but only during the school term','Only at a lower price','No, I would only use a free version']};
+const SKILLS=['A1 Classify accounts','A2 The accounting equation','B1 Debits and credits','C1 Journal entries','F1 Gross profit'];
+const RATE=['The app was easy to use','The questions were clearly worded','The worked solutions explained the answer well','Entering journal entries was straightforward','The mastery score felt fair','The difficulty felt right for my level'];
+let n=0;
+document.querySelectorAll('[data-radio],[data-check]').forEach(q=>{const k=q.dataset.radio||q.dataset.check,t=q.dataset.radio?'radio':'checkbox';
+ OPTS[k].forEach(o=>{const l=document.createElement('label');l.className='o';l.innerHTML=`<input type="${t}" name="${k}" value="${o}"><span>${o}</span>`;q.appendChild(l)});
+ if(k==='Which best describes you?'){const i=document.createElement('input');i.type='text';i.name='Describe (other)';i.placeholder='If other, please say';q.appendChild(i)}
+ if(k==='Helped most'){const i=document.createElement('input');i.type='text';i.name='Helped most (other)';i.placeholder='Something else?';q.appendChild(i)}
+ if(k==='Pay $14.99/month'){q.appendChild(q.querySelector('input[type=text]'))}});
+const lv='<option value="">-</option><option>1</option><option>2</option><option>3</option>';
+document.getElementById('skills').innerHTML=SKILLS.map(s=>`<tr><td>${s}</td><td><input type="number" min="0" inputmode="numeric" name="${s}: questions"></td><td><select name="${s}: level">${lv}</select></td></tr>`).join('');
+document.getElementById('ratings').innerHTML=RATE.map(s=>`<tr><td>${s}</td><td style="width:90px"><select name="Rating: ${s}"><option value="">-</option>${[1,2,3,4,5].map(x=>`<option>${x}</option>`).join('')}</select></td></tr>`).join('');
+document.getElementById('nps').innerHTML=[...Array(11).keys()].map(x=>`<label><input type="radio" name="Recommend (0-10)" value="${x}">${x}</label>`).join('');
+function text(){const fd=new FormData(document.getElementById('f'));const m=new Map();
+ for(const [k,v] of fd){if(String(v).trim()==='')continue;m.set(k,m.has(k)?m.get(k)+'; '+v:v)}
+ let s='ACCOUNTING UNLOCKED TESTER FEEDBACK\nDate: '+new Date().toLocaleDateString('en-CA')+'\n\n';
+ for(const [k,v] of m)s+=k+': '+v+'\n';return s}
+function mail(){const t=text(),who=(document.querySelector('[name=Name]').value||'a tester').trim();
+ location.href='mailto:'+TO+'?subject='+encodeURIComponent('Accounting Unlocked feedback from '+who)+'&body='+encodeURIComponent(t)}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('out').textContent=text();document.getElementById('done').style.display='block';document.getElementById('done').scrollIntoView({behavior:'smooth'});mail()});
+document.getElementById('again').onclick=mail;
+document.getElementById('copy').onclick=async()=>{const t=text();try{await navigator.clipboard.writeText(t);document.getElementById('copy').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('out'));getSelection().removeAllRanges();getSelection().addRange(r);document.getElementById('copy').textContent='Selected: copy it now'}};
+</script></body></html>
